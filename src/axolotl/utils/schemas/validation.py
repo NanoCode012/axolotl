@@ -2014,8 +2014,8 @@ class SystemValidationMixin:
                         f"Quantification is currently not supported in Ascend npu, please disable {quant}."
                     )
 
-            # check dtype config
-            if data.get("tf32"):
+            # raw value: "auto" resolves later, CLI overrides arrive as strings
+            if str(data.get("tf32")).lower() in ("1", "on", "t", "true", "y", "yes"):
                 raise NotImplementedError(
                     "tf32 dtype is currently not supported in Ascend npu, please disable this configuration"
                 )
